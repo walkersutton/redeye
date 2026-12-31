@@ -513,25 +513,10 @@ private struct AboutTab: View {
         VStack(spacing: 0) {
             Spacer()
 
-            ZStack {
-                RoundedRectangle(cornerRadius: 21)
-                    .fill(LinearGradient(
-                        colors: [Color(red: 1, green: 0.357, blue: 0.318),
-                                 Color(red: 0.847, green: 0.157, blue: 0.114)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ))
-                    .frame(width: 86, height: 86)
-                    .overlay {
-                        RoundedRectangle(cornerRadius: 21)
-                            .inset(by: 0.75)
-                            .stroke(Color.white.opacity(0.32), lineWidth: 1.5)
-                    }
-                    .shadow(color: Color(red: 0.851, green: 0.157, blue: 0.114).opacity(0.55), radius: 16, x: 0, y: 8)
-                    .shadow(color: .black.opacity(0.28), radius: 6, x: 0, y: 2)
-                Image(systemName: "eye")
-                    .font(.system(size: 36, weight: .regular))
-                    .foregroundStyle(.white)
-            }
+            AppMark()
+                .frame(width: 86, height: 86)
+                .shadow(color: Color(hex: 0xe8352b).opacity(0.55), radius: 16, x: 0, y: 8)
+                .shadow(color: .black.opacity(0.28), radius: 6, x: 0, y: 2)
 
             Text("redeye")
                 .font(.system(size: 24, weight: .semibold))
