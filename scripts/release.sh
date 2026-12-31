@@ -161,7 +161,8 @@ scripts/bump-version.sh --version "$next_version" --build "$next_build"
 
 xcodebuild -scheme redeye \
 	-configuration Release \
-	-derivedDataPath build
+	-derivedDataPath build \
+	CODE_SIGNING_ALLOWED=NO
 
 git add redeye/Info.plist
 git commit -m "Release $tag"
